@@ -2,7 +2,7 @@
 name: vybsrf
 description: Save and recall visual references on VYBSRF boards through its MCP connection or scoped HTTP API. Use to curate a mood board, find images that extend someone's taste, catch chosen web or catalogue pictures, or revisit saved inspiration.
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
   homepage: "https://vybsrf.com/docs"
 ---
 
@@ -76,6 +76,12 @@ crop or neighboring frame. Cut weak fits. If the user asked for a precise count,
 for fresh alternatives where a theme runs short. Keep boards coherent enough that a future
 agent can infer their taste from a small sample.
 
+For a new board built around a mood or open-ended visual theme, favor a short,
+evocative lowercase name such as `the windows go blue`. Use the description to
+spell out the subjects and visual cues that tie the pictures together. Use a
+person's supplied board name as written. Preserve the spelling and capitalization
+of proper names, original work titles and credits.
+
 Record the publisher's item page, the actual picture address, a readable title and a short
 note about why it belongs. Include the creator and their requested credit or link when supplied.
 For work intended for public sharing or reuse, verify the exact item's licence and attribution
@@ -108,7 +114,7 @@ board links and any unresolved items.
 
 - Use `list_boards` to find the person's intended board. Use its returned UUID in later calls.
   Create one with `create_board` when the task calls for a new board. For example:
-  `{"name":"Rainy café references","description":"Warm interiors, rain and window light"}`.
+  `{"name":"when the last tram passes","description":"Rainy tram stops, dark streets and warm café windows"}`.
   If the person asks for a private board, add `"private":true` (over HTTP,
   `"visibility":"private"`): it stays private even if the owner turned on auto-publish.
   Verify the returned board has `is_private: true` before adding private references. If this connection
